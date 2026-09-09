@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Users, ClipboardList, AlertTriangle, CheckCircle } from 'lucide-react';
 import api from '@/lib/api';
+import DashboardSkeleton from '@/components/skeletons/DashboardSkeleton';
 
 export default function DashboardPage() {
   const [stats, setStats] = useState({ employees: 0, tasks: 0, openIssues: 0, completionPct: 0 });
@@ -50,7 +51,7 @@ export default function DashboardPage() {
     { title: "Today's Completion", value: `${stats.completionPct}%`, icon: CheckCircle, color: 'text-green-600' },
   ];
 
-  if (loading) return <div className="text-muted-foreground text-sm">Loading...</div>;
+  if (loading) return <DashboardSkeleton />;
 
   return (
     <div className="space-y-6">
@@ -76,7 +77,7 @@ export default function DashboardPage() {
         <CardHeader>
           <CardTitle className="text-lg">Today's Summary</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>

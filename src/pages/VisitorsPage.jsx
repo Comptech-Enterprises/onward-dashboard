@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import TableSkeleton from '@/components/skeletons/TableSkeleton';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -29,12 +30,13 @@ export default function VisitorsPage() {
 
   useEffect(() => { load(); }, [load]);
 
-  if (loading) return <div className="text-muted-foreground text-sm">Loading...</div>;
+  if (loading) return <TableSkeleton cols={4} rows={6} />;
 
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Visitors</h1>
 
+      <div className="overflow-x-auto">
       <Table>
         <TableHeader>
           <TableRow>
@@ -75,6 +77,7 @@ export default function VisitorsPage() {
           )}
         </TableBody>
       </Table>
+      </div>
     </div>
   );
 }

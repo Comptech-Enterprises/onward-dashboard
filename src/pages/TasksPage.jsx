@@ -29,6 +29,7 @@ import {
 import { Plus, Pencil, Trash2, UserPlus, ChevronDown, ChevronRight, CheckCircle2, Circle } from 'lucide-react';
 import { toast } from 'sonner';
 import api from '@/lib/api';
+import TableSkeleton from '@/components/skeletons/TableSkeleton';
 
 const FREQUENCIES = ['daily', 'weekly', 'monthly'];
 
@@ -208,15 +209,15 @@ export default function TasksPage() {
     }
   }
 
-  if (loading) return <div className="text-muted-foreground text-sm">Loading...</div>;
+  if (loading) return <TableSkeleton cols={5} rows={8} tabs actions />;
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">Tasks</h1>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <Label htmlFor="comp-date" className="text-sm text-muted-foreground whitespace-nowrap">Completions for</Label>
+            <Label htmlFor="comp-date" className="text-sm text-muted-foreground whitespace-nowrap hidden sm:inline">Completions for</Label>
             <Input
               id="comp-date"
               type="date"
@@ -243,6 +244,7 @@ export default function TasksPage() {
         </TabsList>
       </Tabs>
 
+      <div className="overflow-x-auto">
       <Table>
         <TableHeader>
           <TableRow>
@@ -331,6 +333,7 @@ export default function TasksPage() {
           )}
         </TableBody>
       </Table>
+      </div>
 
       {/* Create/Edit Dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>

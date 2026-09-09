@@ -15,6 +15,7 @@ import { Mail, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import api from '@/lib/api';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function SummaryPage() {
   const [date, setDate] = useState(format(new Date(), 'yyyy-MM-dd'));
@@ -50,11 +51,11 @@ export default function SummaryPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">Daily Summary</h1>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <Label>Date</Label>
+            <Label className="hidden sm:inline">Date</Label>
             <Input
               type="date"
               value={date}
@@ -64,7 +65,8 @@ export default function SummaryPage() {
           </div>
           <Button onClick={sendEmail} disabled={sending || rows.length === 0}>
             {sending ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Mail className="h-4 w-4 mr-2" />}
-            Send Email
+            <span className="hidden sm:inline">Send Email</span>
+            <span className="sm:hidden">Send</span>
           </Button>
         </div>
       </div>
@@ -75,8 +77,19 @@ export default function SummaryPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <p className="text-muted-foreground text-sm">Loading...</p>
+            <div className="space-y-3">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="flex items-center gap-4" style={{ opacity: 1 - i * 0.1 }}>
+                  <Skeleton className="h-4 w-32" />
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-4 w-12 ml-auto" />
+                  <Skeleton className="h-4 w-12" />
+                  <Skeleton className="h-4 w-16" />
+                </div>
+              ))}
+            </div>
           ) : (
+            <div className="overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -119,6 +132,7 @@ export default function SummaryPage() {
                 )}
               </TableBody>
             </Table>
+            </div>
           )}
         </CardContent>
       </Card>

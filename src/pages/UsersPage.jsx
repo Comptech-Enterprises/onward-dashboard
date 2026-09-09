@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import TableSkeleton from '@/components/skeletons/TableSkeleton';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -72,7 +73,7 @@ export default function UsersPage() {
     }
   }
 
-  if (loading) return <div className="text-muted-foreground text-sm">Loading...</div>;
+  if (loading) return <TableSkeleton cols={4} rows={6} actions />;
 
   return (
     <div className="space-y-6">
@@ -84,6 +85,7 @@ export default function UsersPage() {
         </Button>
       </div>
 
+      <div className="overflow-x-auto">
       <Table>
         <TableHeader>
           <TableRow>
@@ -131,6 +133,7 @@ export default function UsersPage() {
           )}
         </TableBody>
       </Table>
+      </div>
 
       {/* Create Dialog */}
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>

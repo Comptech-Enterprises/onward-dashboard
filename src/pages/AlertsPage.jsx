@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import TableSkeleton from '@/components/skeletons/TableSkeleton';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -85,11 +86,11 @@ export default function AlertsPage() {
     }
   }
 
-  if (loading) return <div className="text-muted-foreground text-sm">Loading...</div>;
+  if (loading) return <TableSkeleton cols={4} rows={6} actions />;
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">Alerts</h1>
         <div className="flex gap-2">
           <Button variant="outline" onClick={markAllRead}>

@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import TableSkeleton from '@/components/skeletons/TableSkeleton';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -63,12 +64,13 @@ export default function IssuesPage() {
     }
   }
 
-  if (loading) return <div className="text-muted-foreground text-sm">Loading...</div>;
+  if (loading) return <TableSkeleton cols={5} rows={6} actions />;
 
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Issues</h1>
 
+      <div className="overflow-x-auto">
       <Table>
         <TableHeader>
           <TableRow>
@@ -129,6 +131,7 @@ export default function IssuesPage() {
           )}
         </TableBody>
       </Table>
+      </div>
 
       <Dialog open={!!photoUrl} onOpenChange={() => setPhotoUrl(null)}>
         <DialogContent className="max-w-lg">
