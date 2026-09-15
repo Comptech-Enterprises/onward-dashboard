@@ -8,6 +8,7 @@ import {
   Bell,
   BarChart3,
   Bug,
+  GitBranch,
   X,
 } from 'lucide-react';
 
@@ -20,6 +21,7 @@ const navItems = [
   { to: '/alerts', icon: Bell, label: 'Alerts' },
   { to: '/summary', icon: BarChart3, label: 'Summary' },
   { to: '/error-logs', icon: Bug, label: 'Error Logs' },
+  { to: '/team', icon: GitBranch, label: 'Team Tree' },
 ];
 
 export default function Sidebar({ open, onClose }) {

@@ -11,6 +11,7 @@ import VisitorsPage from '@/pages/VisitorsPage';
 import AlertsPage from '@/pages/AlertsPage';
 import SummaryPage from '@/pages/SummaryPage';
 import ErrorLogsPage from '@/pages/ErrorLogsPage';
+import TeamTreePage from '@/pages/TeamTreePage';
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
             <Route path="alerts" element={<AlertsPage />} />
             <Route path="summary" element={<SummaryPage />} />
             <Route path="error-logs" element={<ErrorLogsPage />} />
+            <Route path="team" element={<TeamTreePage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
