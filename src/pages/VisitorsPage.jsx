@@ -34,7 +34,7 @@ export default function VisitorsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Visitors</h1>
+      <h1 className="text-2xl font-bold">Visitors & VAS</h1>
 
       <div className="overflow-x-auto">
       <Table>
@@ -44,36 +44,58 @@ export default function VisitorsPage() {
             <TableHead>Employee</TableHead>
             <TableHead>Location</TableHead>
             <TableHead>Facility</TableHead>
+            <TableHead>Source</TableHead>
             <TableHead>Aggregator</TableHead>
             <TableHead>Guest</TableHead>
             <TableHead>Arrival</TableHead>
             <TableHead>Punch Out</TableHead>
             <TableHead>Seats</TableHead>
+            <TableHead>Amount (excl. GST)</TableHead>
             <TableHead>Payment</TableHead>
+            <TableHead>TM Invoice</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {visitors.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={10} className="text-center text-muted-foreground">
+              <TableCell colSpan={13} className="text-center text-muted-foreground">
                 No visitor entries
               </TableCell>
             </TableRow>
           ) : (
-            visitors.map((v) => (
-              <TableRow key={v.id}>
-                <TableCell>{v.date || '-'}</TableCell>
-                <TableCell className="font-medium">{v.employeeName}</TableCell>
-                <TableCell>{v.location}</TableCell>
-                <TableCell>{v.facilityType || '-'}</TableCell>
-                <TableCell>{v.aggregator || '-'}</TableCell>
-                <TableCell>{v.guestName || '-'}</TableCell>
-                <TableCell>{v.arrivalTime || '-'}</TableCell>
-                <TableCell>{v.punchOutTime || '-'}</TableCell>
-                <TableCell>{v.seats || '-'}</TableCell>
-                <TableCell>{v.payment || '-'}</TableCell>
-              </TableRow>
-            ))
+            visitors.map((v) => {
+              const amount = v.amountReceived != null ? v.amountReceived : (v.paymentAmount || 0);
+              const isTechMonk = v.invoiceTechMonk === 'Yes';
+              return (
+                <TableRow key={v.id}>
+                  <TableCell>{v.date || '-'}</TableCell>
+                  <TableCell className="font-medium">{v.employeeName}</TableCell>
+                  <TableCell>{v.location}</TableCell>
+                  <TableCell>{v.facilityType || '-'}</TableCell>
+                  <TableCell>
+                    <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-primary/10 text-primary">
+                      {v.source || 'Direct'}
+                    </span>
+                  </TableCell>
+                  <TableCell>{v.aggregator && v.aggregator !== 'NA' ? v.aggregator : '-'}</TableCell>
+                  <TableCell>{v.guestName || '-'}</TableCell>
+                  <TableCell>{v.arrivalTime || '-'}</TableCell>
+                  <TableCell>{v.punchOutTime || '-'}</TableCell>
+                  <TableCell>{v.seats || 1}</TableCell>
+                  <TableCell className="font-semibold text-emerald-600">
+                    ₹{Number(amount).toLocaleString('en-IN')}
+                  </TableCell>
+                  <TableCell>{v.payment || '-'}</TableCell>
+                  <TableCell>
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-bold ${
+                      isTechMonk ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                    }`}>
+                      {v.invoiceTechMonk || 'No'}
+                    </span>
+                  </TableCell>
+                </TableRow>
+              );
+            })
           )}
         </TableBody>
       </Table>
